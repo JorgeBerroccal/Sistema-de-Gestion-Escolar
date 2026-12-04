@@ -9,6 +9,7 @@ it('el Padre pregunta al asistente y recibe la respuesta del proveedor falso', f
 
     visit(route('asistente.index'))
         ->assertSee('Tu pregunta')
+        ->assertScript('window.Livewire !== undefined && window.Livewire.all().length > 0')
         ->fill('#mensaje', '¿Cómo va Ana en sus notas?')
         ->press('Enviar')
         ->assertSee('Respuesta de prueba en español');
