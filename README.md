@@ -4,7 +4,7 @@ Aplicación web para gestionar una institución escolar: usuarios y permisos, es
 
 [![ci](https://github.com/JorgeBerroccal/Sistema-de-Gestion-Escolar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JorgeBerroccal/Sistema-de-Gestion-Escolar/actions/workflows/ci.yml)
 [![último release](https://img.shields.io/github/v/release/JorgeBerroccal/Sistema-de-Gestion-Escolar?label=release)](https://github.com/JorgeBerroccal/Sistema-de-Gestion-Escolar/releases)
-[![staging](https://img.shields.io/badge/staging-Azure-0078D4)](https://sge-peru.chilecentral.cloudapp.azure.com)
+[![staging](https://img.shields.io/badge/staging-Azure-0078D4)](https://sge-peru.duckdns.org)
 
 **Curso:** Arquitectura de Software (IS-488)<br>
 **Universidad:** Universidad Nacional de San Cristóbal de Huamanga<br>

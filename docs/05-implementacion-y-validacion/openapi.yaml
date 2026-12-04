@@ -11,8 +11,8 @@ info:
     CSRF (`_token`, campo oculto del formulario); sin él la respuesta es 419. Las rutas protegidas usan los
     middleware `auth`, `auth.session`, `activo` y `cambio-password`.
 servers:
-  - url: https://sge-peru.chilecentral.cloudapp.azure.com
-    description: Staging (Azure).
+  - url: https://sge-peru.duckdns.org
+    description: Staging (VM de Azure; el nombre de Azure redirige aquí con 301).
   - url: http://localhost:8080
     description: Entorno local con Docker Compose (servicio `web`).
 tags:

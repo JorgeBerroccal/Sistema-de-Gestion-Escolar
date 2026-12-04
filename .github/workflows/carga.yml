@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       base_url:
-        description: 'URL del servidor (vacío = la variable de repositorio STAGING_URL; no se acepta otra)'
+        description: 'URL del servidor (vacío = la variable de repositorio STAGING_URL, https://sge-peru.duckdns.org; no se acepta otra)'
         required: false
         default: ''
         type: string

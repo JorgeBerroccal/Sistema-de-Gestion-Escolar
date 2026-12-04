@@ -53,6 +53,10 @@ docker run --rm --entrypoint php ghcr.io/jorgeberroccal/sge-app:v0.2.0 artisan k
 nano .env    # reemplazar TODOS los marcadores <...>: APP_KEY, APP_URL, DB_*, SGE_ADMIN_*, REGISTRO, FQDN, SGE_VERSION
 ```
 
+La plantilla trae `FQDN`, `FQDN_REDIRECT` y `APP_URL` de este staging. En un servidor nuevo, el script de
+preparación emite el certificado de **un solo nombre**: pon ese nombre en `FQDN` y `APP_URL` y deja
+`FQDN_REDIRECT` vacío. Para añadir otros, ver [dominio-duckdns.md](dominio-duckdns.md).
+
 `SGE_ADMIN_PASSWORD` debe ser fuerte (≥ 16 caracteres). El `.env` nunca se sube al repositorio y solo
 existe en el servidor (permisos 600). `deploy.sh` se niega a ejecutarse si quedan marcadores `<...>` fuera de los comentarios. Comprobación: `grep -v '^#' .env | grep -c '<[^>]*>'` debe dar 0.
 
