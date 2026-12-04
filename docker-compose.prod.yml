@@ -16,6 +16,8 @@ services:
     restart: unless-stopped
     environment:
       FQDN: ${FQDN:?FQDN es obligatorio}
+      # Nombres que redirigen al principal; sin ninguno, un nombre reservado que nunca resuelve (nginx no admite vacío)
+      FQDN_REDIRECT: ${FQDN_REDIRECT:-sin-redireccion.invalid}
     ports:
       - "${HTTP_PORT:-80}:80"
       - "${HTTPS_PORT:-443}:443"
