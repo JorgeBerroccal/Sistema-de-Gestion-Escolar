@@ -42,7 +42,7 @@ Definidos en `docker-compose.prod.yml` (imágenes publicadas en GHCR: `sge-web` 
 
 ## 5. Despliegue
 
-Los contenedores corren en **una VM de Azure con Docker Compose** (staging); los perfiles de tamaño son `diario` (Standard_B2ats_v2) y `carga` (Standard_B2als_v2). El procedimiento está en [docs/despliegue](../despliegue/README.md) y el costo en [costo-y-tamano](../despliegue/costo-y-tamano.md); no se repite aquí.
+Los contenedores corren en **una VM de Azure con Docker Compose** (staging); los perfiles de tamaño son `diario` (Standard_B2ats_v2), `carga` (Standard_B2als_v2) y `carga2000` (Standard_B4als_v2, sesión de 2000 usuarios). Dónde corre cada pieza: [diagrama de despliegue](Despliegue-DiagramadeDespliegue.md). El procedimiento está en [docs/despliegue](../despliegue/README.md) y el costo en [costo-y-tamano](../despliegue/costo-y-tamano.md); no se repite aquí.
 
 ## 6. Decisiones
 
