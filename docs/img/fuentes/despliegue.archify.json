@@ -464,6 +464,21 @@
    "icon": "person"
   },
   {
+   "id": "dns",
+   "type": "external",
+   "label": "DNS · DuckDNS",
+   "sublabel": "sge-peru.duckdns.org → 57.156.62.36",
+   "pos": [
+    860,
+    20
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "icon": "cloud"
+  },
+  {
    "id": "le",
    "type": "external",
    "label": "Let's Encrypt",
@@ -605,10 +620,30 @@
     "db",
     "redis"
    ],
-   "pad": 24
+   "pad": 44
+  },
+  {
+   "kind": "security-group",
+   "label": "NSG · entrada solo 22, 80 y 443",
+   "wraps": [
+    "certbot",
+    "web",
+    "app",
+    "cron",
+    "db",
+    "redis"
+   ],
+   "pad": 20
   }
  ],
  "connections": [
+  {
+   "id": "u-dns",
+   "from": "usuarios",
+   "to": "dns",
+   "label": "resuelve el nombre",
+   "variant": "dashed"
+  },
   {
    "id": "u-web",
    "from": "usuarios",

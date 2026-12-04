@@ -24,7 +24,7 @@
 | Azure Virtual Machines | Una VM Ubuntu Server 24.04 LTS (`sge-staging`) que ejecuta todos los contenedores | [creación de la VM](../../specs/002-despliegue-ci-staging/evidencias/vm-azure.md) |
 | IP pública estática | Dirección fija (`57.156.62.36`) | [dominio](../despliegue/dominio-duckdns.md) |
 | Grupo de seguridad de red (`sge-staging-nsg`) | Entrada solo en 22, 80 y 443 | [creación de la VM](../../specs/002-despliegue-ci-staging/evidencias/vm-azure.md) |
-| Red virtual (VNet) | Red privada a la que se conecta la VM. Su nombre y rango no están registrados en el repositorio | [aprovisionamiento](../despliegue/aprovisionamiento-azure.md) |
+| Red virtual (`vnet-chilecentral-1`) | Red privada a la que se conecta la VM. Espacio de direcciones y subred: pendientes de registrar | Portal de Azure, consultado el 04/12 |
 | GitHub Actions | CI, publicación de imágenes y prueba de carga | [`.github/workflows/`](../../.github/workflows/) |
 | GitHub Container Registry (GHCR) | Imágenes `sge-app` y `sge-web`, una por etiqueta | [`release.yml`](../../.github/workflows/release.yml) |
 | Let's Encrypt | Certificado HTTPS | [certificado](../despliegue/certificado.md) |
