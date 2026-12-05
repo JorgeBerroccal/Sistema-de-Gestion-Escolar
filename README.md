@@ -52,6 +52,10 @@ En ambas sesiones la CPU de la máquina llegó al 100 %. El criterio de carga de
 - [Implementación y validación](docs/05-implementacion-y-validacion/README.md): dónde está la evidencia de cada entregable y las adaptaciones (Jest → Pest, sin API REST, k6 con 2000 usuarios).
 - [Criterios de evaluación](docs/06-criterios-de-evaluacion.md): estado real de los 16 criterios.
 
+## Integración y despliegue (Sprint 3)
+
+- [Integración y despliegue](docs/07-integracion-y-despliegue/README.md): plataforma, comunicación entre componentes, flujo de CI/CD y verificación en el servidor.
+
 ## Documentación
 
 La documentación de arquitectura describe el sistema **tal como se construyó**; cada hecho cita su fuente en el repositorio.
