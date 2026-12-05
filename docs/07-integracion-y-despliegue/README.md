@@ -4,7 +4,7 @@
 
 - **URL pública:** <https://sge-peru.duckdns.org> (staging, solo datos ficticios).
 - **Redirección:** `sge-peru.chilecentral.cloudapp.azure.com` responde 301 hacia la anterior desde `v1.2.0`.
-- **Versión a desplegar:** [`v1.2.0`](https://github.com/JorgeBerroccal/Sistema-de-Gestion-Escolar/releases/tag/v1.2.0). Las imágenes están publicadas; el cambio de dominio en el servidor se comprueba en [Verificación en el servidor](#verificación-en-el-servidor).
+- **Versión desplegada:** [`v1.2.0`](https://github.com/JorgeBerroccal/Sistema-de-Gestion-Escolar/releases/tag/v1.2.0), comprobada el 05/12/2026 en la [Verificación en el servidor](#verificación-en-el-servidor).
 
 ## Entregables
 
@@ -24,7 +24,7 @@
 | Azure Virtual Machines | Una VM Ubuntu Server 24.04 LTS (`sge-staging`) que ejecuta todos los contenedores | [creación de la VM](../../specs/002-despliegue-ci-staging/evidencias/vm-azure.md) |
 | IP pública estática | Dirección fija (`57.156.62.36`) | [dominio](../despliegue/dominio-duckdns.md) |
 | Grupo de seguridad de red (`sge-staging-nsg`) | Entrada solo en 22, 80 y 443 | [creación de la VM](../../specs/002-despliegue-ci-staging/evidencias/vm-azure.md) |
-| Red virtual (`vnet-chilecentral-1`) | Red privada a la que se conecta la VM. Espacio de direcciones y subred: pendientes de registrar | Portal de Azure, consultado el 04/12 |
+| Red virtual (`vnet-chilecentral-1`) | Red privada de la VM: espacio de direcciones `172.16.0.0/16`; la VM está en la subred `snet-chilecentral-1` (`172.16.0.0/24`) | `az network vnet show`, consultado el 05/12 |
 | GitHub Actions | CI, publicación de imágenes y prueba de carga | [`.github/workflows/`](../../.github/workflows/) |
 | GitHub Container Registry (GHCR) | Imágenes `sge-app` y `sge-web`, una por etiqueta | [`release.yml`](../../.github/workflows/release.yml) |
 | Let's Encrypt | Certificado HTTPS | [certificado](../despliegue/certificado.md) |
@@ -113,16 +113,36 @@ dc logs --since 10m app | grep asistente           # usuario (id), adaptador y r
 
 ## Verificación en el servidor
 
-Se llena después de ejecutar el [cambio de dominio](../despliegue/dominio-duckdns.md).
+El responsable ejecutó el [cambio de dominio](../despliegue/dominio-duckdns.md), pasos 0 a 6, y registró estos resultados. El paso 7 (borrar el certificado del nombre de Azure) queda para después de la presentación, para poder volver atrás.
 
-**Fecha y hora:** ______  **Versión informada por `/up`:** ______
+**Fecha:** 05/12/2026  **Versión informada por `/up`:** `v1.2.0`
 
 | Hecho | Comprobación | Cómo | Resultado |
 |:-:|---|---|---|
-| [ ] | Dominio | `getent hosts sge-peru.duckdns.org` y `curl -s https://sge-peru.duckdns.org/up` | |
-| [ ] | Certificado (cubre los dos nombres) | `sudo certbot certificates` (como `azureuser`) | |
-| [ ] | Redirección 301 | `curl -sI https://sge-peru.chilecentral.cloudapp.azure.com/up` | |
-| [ ] | Contenedores sanos | `./deploy/deploy.sh --estado` | |
-| [ ] | Flujo de notas y boleta | Navegador: guardar notas y descargar el PDF | |
-| [ ] | Asistente | Navegador: un mensaje a Yachay; log `asistente` | |
-| [ ] | Respaldo diario | `ls -lt /var/backups/sge` y `tail /var/log/sge/backup.log` | |
+| [x] | Dominio | `getent hosts sge-peru.duckdns.org` y `curl -s https://sge-peru.duckdns.org/up` | `57.156.62.36`; `{"status":"ok","version":"v1.2.0"}` |
+| [x] | Certificado (cubre los dos nombres) | `sudo certbot certificates` (como `azureuser`) | `sge-peru.duckdns.org`, ECDSA, con los dos nombres; vence el 05/03/2027. Ensayo previo y renovación simulada correctos; `webroot_map` con los dos nombres; gancho `sge-recargar-nginx.sh` presente; `certbot.timer` activo |
+| [x] | Redirección 301 | `curl -sI` en `http` y `https` | `http` de ambos nombres y `https` del de Azure responden 301 a `https://sge-peru.duckdns.org`, conservando ruta y consulta (`/login?a=1`) |
+| [x] | Contenedores sanos | `./deploy/deploy.sh --estado` | `app` y `web` `v1.2.0` en marcha (`web` *healthy*); `db` y `redis` *healthy* |
+| [x] | Flujo de notas y boleta | Navegador: guardar notas y descargar el PDF | Ver [flujo de notas y boleta](#flujo-de-notas-y-boleta) |
+| [x] | Asistente | Navegador: un mensaje a Yachay; log `asistente` | Ver [asistente](#asistente) |
+| [x] | Respaldo diario | `ls -lt /var/backups/sge` y `tail /var/log/sge/backup.log` | `sge-20261205-030001-diario.sql.gz` a las 03:00; los del 03/12 y 04/12 figuran en `backup.log` |
+
+### Despliegue
+
+- `v1.2.0` desplegada en 36 s, con respaldo previo `sge-20261205-070239-pre-v1.2.0.sql.gz`.
+- `--reconfigurar` con el `FQDN` y el `APP_URL` nuevos: salud correcta en `https://sge-peru.duckdns.org/up`.
+- Variable `STAGING_URL` del repositorio actualizada a `https://sge-peru.duckdns.org`.
+- Inicio de sesión correcto en el dominio nuevo con Administrador, Director y los demás roles.
+
+### Flujo de notas y boleta
+
+Con datos ficticios: la docente `carmen.demo` guardó notas de la alumna Ana Lucía Demo Pérez (Secundaria, 1.° B, Arte y Cultura, IV Bimestre): «Notas guardadas (3 registradas, 0 vaciadas)», promedio A. El Administrador descargó la boleta desde *Evaluación → Registro de notas*: PDF con «BORRADOR — periodo aún no publicado», promedio A y asistencia 100 %.
+
+### Asistente
+
+El padre ficticio Luis Demo Pérez preguntó «¿En qué grado y sección está matriculada Ana Lucía?» y Yachay respondió «1.° grado B de Secundaria para el año 2026».
+
+| Hora (UTC) | Registro `asistente` |
+|---|---|
+| 20:41 | `sin_datos`: todavía no estaba vinculado como apoderado; no se llamó al proveedor |
+| 20:44 | `{"usuario":2519,"adaptador":"openrouter","resultado":"respuesta"}` |

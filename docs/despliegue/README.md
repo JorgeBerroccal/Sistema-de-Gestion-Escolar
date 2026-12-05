@@ -8,7 +8,7 @@ producción de la constitución (OPcache sin validar marcas de tiempo y `php art
 arranque), imágenes construidas por GitHub Actions y publicadas en GHCR. No hay datos reales de ningún
 colegio. La prueba de carga completa solo se ejecuta aquí, nunca en producción.
 
-Versión vigente en staging: [`v1.1.0`](https://github.com/JorgeBerroccal/Sistema-de-Gestion-Escolar/releases/tag/v1.1.0), verificada con `/up` el 26/11/2026.
+Versión vigente en staging: [`v1.2.0`](https://github.com/JorgeBerroccal/Sistema-de-Gestion-Escolar/releases/tag/v1.2.0), verificada con `/up` el 05/12/2026.
 
 | Quiero… | Documento |
 |---|---|

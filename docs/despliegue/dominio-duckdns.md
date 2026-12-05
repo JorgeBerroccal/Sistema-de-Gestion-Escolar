@@ -4,8 +4,10 @@
 redirige a él con 301. DuckDNS apunta a la IP estática `57.156.62.36`: **no se usa el token** ni ningún
 cliente de actualización, y el token nunca se guarda en el repositorio ni en el servidor.
 
-Los comandos los ejecuta el responsable. **Todavía no se han probado en el servidor.** Cada bloque indica el
-usuario: `azureuser` (tiene sudo) o `sge` (dueño de `/opt/sge`). Hacer un paso cada vez y no seguir si falla.
+Los comandos los ejecuta el responsable. Los pasos 0 a 6 se ejecutaron el 05/12/2026
+([resultados](../07-integracion-y-despliegue/README.md#verificación-en-el-servidor)); el paso 7 queda para
+después de la presentación. Cada bloque indica el usuario: `azureuser` (tiene sudo) o `sge` (dueño de
+`/opt/sge`). Hacer un paso cada vez y no seguir si falla.
 
 ## 0. Comprobaciones previas
 
