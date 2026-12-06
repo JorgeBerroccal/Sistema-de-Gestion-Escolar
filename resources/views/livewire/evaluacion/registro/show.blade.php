@@ -1,8 +1,7 @@
 <div>
-    <div class="mb-4 flex items-center justify-between gap-4">
-        <h1 class="text-2xl font-semibold">Notas de {{ $curso->nombre }} · {{ $seccion->etiqueta }} ({{ $seccion->anio->nombre }})</h1>
-        <a href="{{ route('notas.registro.index') }}" class="underline">Volver</a>
-    </div>
+    <x-encabezado-pagina :titulo="'Notas de '.$curso->nombre.' · '.$seccion->etiqueta.' ('.$seccion->anio->nombre.')'">
+        <x-boton tipo="secundario" :href="route('notas.registro.index')">Volver</x-boton>
+    </x-encabezado-pagina>
 
     @if (session('estado'))
         <x-alerta tipo="exito" class="mb-4">{{ session('estado') }}</x-alerta>
@@ -21,13 +20,13 @@
     @if ($periodos->isNotEmpty())
         <form method="GET" action="{{ route('notas.registro.show', ['seccion' => $seccion, 'curso' => $curso]) }}" class="mb-3">
             <label for="periodo" class="mr-2 text-sm font-medium">Periodo</label>
-            <select id="periodo" name="periodo" onchange="this.form.submit()" class="rounded border border-gray-300 px-3 py-2">
+            <select id="periodo" name="periodo" onchange="this.form.submit()" class="rounded-md border px-3 py-2">
                 @foreach ($periodos as $p)
                     <option value="{{ $p->id }}" @selected($periodoActual && $periodoActual->id === $p->id)>{{ $p->nombre }}</option>
                 @endforeach
             </select>
             <noscript><button type="submit" class="ml-2 underline">Ver</button></noscript>
-            @if ($cerrado) <span class="ml-3 rounded bg-gray-200 px-2 py-1 text-sm">Periodo cerrado</span> @endif
+            @if ($cerrado) <x-etiqueta class="ml-3">Periodo cerrado</x-etiqueta> @endif
         </form>
     @endif
 
@@ -36,14 +35,14 @@
     @endif
 
     @if ($periodoActual)
-        <section class="mb-6 bg-white p-4 shadow">
+        <section class="mb-6 rounded-lg border border-slate-200 bg-white p-4">
             <h2 class="mb-2 text-lg font-semibold">Criterios de evaluación</h2>
             @php($total = collect($criterios)->sum(fn ($c) => (float) str_replace(',', '.', (string) $c['peso'])))
             <form wire:submit="guardarCriterios">
                 @foreach ($criterios as $i => $criterio)
                     <div wire:key="criterio-{{ $i }}" class="mb-2 flex items-center gap-2">
-                        <input type="text" maxlength="60" aria-label="Nombre del criterio {{ $i + 1 }}" wire:model.live="criterios.{{ $i }}.nombre" @disabled($soloLectura) class="w-64 rounded border border-gray-300 px-2 py-1">
-                        <input type="text" inputmode="decimal" aria-label="Peso del criterio {{ $i + 1 }} (%)" wire:model.live="criterios.{{ $i }}.peso" @disabled($soloLectura) class="w-24 rounded border border-gray-300 px-2 py-1">
+                        <input type="text" maxlength="60" aria-label="Nombre del criterio {{ $i + 1 }}" wire:model.live="criterios.{{ $i }}.nombre" @disabled($soloLectura) class="w-64 min-w-0 shrink rounded-md border px-2 py-1">
+                        <input type="text" inputmode="decimal" aria-label="Peso del criterio {{ $i + 1 }} (%)" wire:model.live="criterios.{{ $i }}.peso" @disabled($soloLectura) class="w-20 shrink-0 rounded-md border px-2 py-1 text-right">
                         <span class="text-sm">%</span>
                         @unless ($soloLectura)
                             <button type="button" wire:click="quitarCriterio({{ $i }})"
@@ -54,8 +53,8 @@
                 @endforeach
                 <p class="mb-2 text-sm {{ abs($total - 100) < 0.005 ? 'text-green-700' : 'text-red-700' }}">Total de pesos: {{ \App\Support\Formato::recortado(number_format($total, 2, '.', '')) }} % (debe sumar 100 %)</p>
                 @unless ($soloLectura)
-                    <button type="button" wire:click="agregarCriterio" class="mr-3 rounded border border-gray-400 px-3 py-1">Agregar criterio</button>
-                    <x-boton type="submit">Guardar criterios</x-boton>
+                    <x-boton type="button" tipo="secundario" wire:click="agregarCriterio" class="mr-3">Agregar criterio</x-boton>
+                    <x-boton type="submit" tipo="secundario">Guardar criterios</x-boton>
                 @endunless
             </form>
         </section>
@@ -77,8 +76,8 @@
                 <form method="POST" action="{{ route('notas.registro.guardar', ['seccion' => $seccion, 'curso' => $curso]) }}">
                     @csrf
                     <input type="hidden" name="periodo" value="{{ $periodoActual->id }}">
-                    <x-tabla>
-                        <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                    <x-tabla class="tabla-fija">
+                        <thead>
                             <tr>
                                 <th class="p-2">Apellidos y nombres</th>
                                 @foreach ($guardados as $c)
@@ -97,10 +96,10 @@
                                             <input type="text" maxlength="20" name="notas[{{ $alumno->id }}][{{ $c->id }}]"
                                                 aria-label="{{ $c->nombre }} de {{ $alumno->nombre_completo }}"
                                                 value="{{ old("notas.{$alumno->id}.{$c->id}", $notas[$alumno->id][$c->id]->valor ?? '') }}"
-                                                @disabled($soloLectura) class="w-20 rounded border border-gray-300 px-2 py-1">
+                                                @disabled($soloLectura) class="w-20 rounded-md border px-2 py-1 text-right">
                                         </td>
                                     @endforeach
-                                    <td class="p-2">{{ $calculo?->etiqueta($promedios[$alumno->id] ?? null) ?? 'sin notas' }}</td>
+                                    <td class="p-2 font-semibold">{{ $calculo?->etiqueta($promedios[$alumno->id] ?? null) ?? 'sin notas' }}</td>
                                     @if ($verBoleta)
                                         <td class="p-2"><a href="{{ route('boletas.descargar', [$alumno->id, $periodoActual->id]) }}" class="underline">Boleta</a></td>
                                     @endif

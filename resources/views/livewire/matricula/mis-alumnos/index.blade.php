@@ -41,7 +41,7 @@
                             @php($actual = $alumno->matriculas->first())
                             {{ $actual ? $actual->seccion->grado->nivel->nombre.' · '.$actual->seccion->grado->nombre.' '.$actual->seccion->identificador : 'Sin matrícula activa' }}
                         </td>
-                        <td class="p-3"><a href="{{ route('matricula.alumnos.show', $alumno) }}" class="text-indigo-700 underline">Ver ficha e historial</a></td>
+                        <td class="p-3"><a href="{{ route('matricula.alumnos.show', $alumno) }}" class="text-marca-700 underline">Ver ficha e historial</a></td>
                     </tr>
                 @endforeach
             </tbody>

@@ -31,7 +31,7 @@
             <div class="flex flex-wrap gap-2 pl-11" data-sugerencias>
                 @foreach ($sugerencias as $i => $sugerencia)
                     <button type="button" wire:click="sugerida({{ $i }})" wire:loading.attr="disabled" wire:target="enviar,sugerida"
-                            class="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm text-indigo-800 hover:bg-indigo-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50">{{ $sugerencia }}</button>
+                            class="rounded-full border border-marca-200 bg-marca-50 px-3 py-1.5 text-sm text-marca-800 hover:bg-marca-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-500 disabled:opacity-50">{{ $sugerencia }}</button>
                 @endforeach
             </div>
         @endif
@@ -42,7 +42,7 @@
                     <x-asistente-avatar />
                 @endif
                 <div class="max-w-xl rounded-lg px-3 py-2 text-left text-sm [&_a]:underline [&_ol]:ml-5 [&_ol]:list-decimal [&_p+p]:mt-2 [&_p+ul]:mt-2 [&_p+ol]:mt-2 [&_ul]:ml-5 [&_ul]:list-disc [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold
-                    {{ $turno['rol'] === 'usuario' ? 'bg-indigo-100' : ($turno['tipo'] === 'respuesta' ? 'bg-slate-100' : 'bg-amber-50 text-amber-900') }}">
+                    {{ $turno['rol'] === 'usuario' ? 'bg-marca-100' : ($turno['tipo'] === 'respuesta' ? 'bg-slate-100' : 'bg-amber-50 text-amber-900') }}">
                     @if ($turno['rol'] === 'usuario')
                         <p class="whitespace-pre-line">{{ $turno['texto'] }}</p>
                     @else
@@ -60,7 +60,7 @@
     <form wire:submit="enviar" class="flex gap-2">
         <label for="mensaje" class="sr-only">Tu pregunta</label>
         <input id="mensaje" type="text" wire:model="mensaje" maxlength="{{ config('asistente.mensaje.maximo') }}" autocomplete="off"
-               class="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" placeholder="Escribe tu pregunta">
+               class="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200" placeholder="Escribe tu pregunta">
         <x-boton wire:loading.attr="disabled" wire:target="enviar,sugerida">
             <span wire:loading.remove wire:target="enviar,sugerida">Enviar</span><span wire:loading wire:target="enviar,sugerida">Consultando…</span>
         </x-boton>
