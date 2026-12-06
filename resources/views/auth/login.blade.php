@@ -2,8 +2,10 @@
 
 @section('content')
     <div class="mb-6 flex flex-col items-center text-center">
-        <span class="flex size-14 items-center justify-center rounded-2xl bg-indigo-700 text-white shadow"><x-icono nombre="academic-cap" class="size-8" /></span>
-        <p class="mt-3 text-lg font-semibold text-slate-900">{{ \App\Models\Institucion::actual()->nombre ?: config('app.name') }}</p>
+        <x-escudo class="size-24">
+            <span class="flex size-20 items-center justify-center rounded-2xl bg-tinta text-white"><x-icono nombre="academic-cap" class="size-10" /></span>
+        </x-escudo>
+        <p class="mt-3 font-titulo text-2xl font-semibold text-tinta">{{ \App\Models\Institucion::actual()->nombre ?: config('app.name') }}</p>
         <p class="text-sm text-slate-500">Sistema de Gestión Escolar</p>
     </div>
 
@@ -16,16 +18,16 @@
             <div>
                 <label for="login" class="block text-sm font-medium">Correo o nombre de usuario</label>
                 <input id="login" name="login" type="text" value="{{ old('login') }}" required autofocus
-                       autocomplete="username" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                       autocomplete="username" class="mt-1 w-full rounded-md border border-control px-3 py-2 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200">
             </div>
 
             <div x-data="{ ver: false }">
                 <label for="password" class="block text-sm font-medium">Contraseña</label>
                 <div class="relative mt-1">
                     <input id="password" name="password" x-bind:type="ver ? 'text' : 'password'" type="password" required
-                           autocomplete="current-password" class="w-full rounded-md border border-slate-300 py-2 pl-3 pr-11 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                           autocomplete="current-password" class="w-full rounded-md border border-control py-2 pl-3 pr-11 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200">
                     <button type="button" x-on:click="ver = ! ver" x-bind:aria-label="ver ? 'Ocultar la contraseña' : 'Mostrar la contraseña'" aria-label="Mostrar la contraseña"
-                            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-500">
                         <x-icono nombre="eye" class="size-5" x-show="! ver" />
                         <x-icono nombre="eye-slash" class="size-5" x-show="ver" x-cloak />
                     </button>

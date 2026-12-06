@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // Escudo de la institución, ruta relativa a public/. Vacío o archivo inexistente: se muestra el ícono genérico.
+    'institucion_logo' => env('INSTITUCION_LOGO'),
+
     // Administrador inicial (AdministradorInicialSeeder; research R-10).
     'admin' => [
         'username' => env('SGE_ADMIN_USERNAME'),

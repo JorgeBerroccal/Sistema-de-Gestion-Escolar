@@ -26,7 +26,7 @@
                 <div>
                     <label for="{{ $campo }}" class="block text-sm font-medium">{{ $etiqueta }}</label>
                     <input id="{{ $campo }}" name="{{ $campo }}" type="password" required autocomplete="{{ $auto }}"
-                           class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                           class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-marca-500 focus:outline-none focus:ring-2 focus:ring-marca-200">
                     @if ($campo !== 'password_confirmation')
                         @error($campo) <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     @endif

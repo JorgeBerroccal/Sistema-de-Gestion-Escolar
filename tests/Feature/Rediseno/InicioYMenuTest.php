@@ -9,7 +9,7 @@ it('las tarjetas del Inicio coinciden con los ítems agrupados del menú para ca
     $esperadas = collect(Menu::gruposPara($usuario))->flatMap(fn ($g) => $g['items'])->pluck('etiqueta')->all();
 
     $html = $this->actingAs($usuario)->get('/inicio')->assertOk()->getContent();
-    preg_match_all('/<a [^>]*data-tarjeta[^>]*>.*?<span class="font-semibold text-slate-900">(.*?)<\/span>/s', $html, $m);
+    preg_match_all('/<a [^>]*data-tarjeta[^>]*>.*?<span [^>]*data-tarjeta-titulo[^>]*>(.*?)<\/span>/s', $html, $m);
 
     expect(array_map('html_entity_decode', $m[1]))->toBe($esperadas)->and($esperadas)->not->toBeEmpty();
 })->with(['Administrador', 'Director', 'Docente', 'Padre de Familia', 'Alumno']);

@@ -7,7 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+<body class="min-h-screen bg-marca-50 text-tinta antialiased">
     <main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-8">
         @yield('content')
         {{ $slot ?? '' }}
